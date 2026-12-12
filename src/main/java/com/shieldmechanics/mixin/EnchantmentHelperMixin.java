@@ -33,7 +33,7 @@ public class EnchantmentHelperMixin
             enchantStream.forEach(holder ->
             {
                 final Enchantment enchantment = holder.value();
-                if (Enchants.ALL.contains(holder.getKey()) || stack.isPrimaryItemFor(holder))
+                if (Enchants.ALL.contains(holder.unwrapKey().get()) || stack.isPrimaryItemFor(holder))
                 {
                     for (int i = enchantment.getMaxLevel(); i >= enchantment.getMinLevel(); i--)
                     {
