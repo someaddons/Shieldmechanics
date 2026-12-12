@@ -276,7 +276,7 @@ if (uploaderScript.isFile()) {
     apply from: uploaderScript
 }
 curseForgeUploader.putAll([
-        minecraftVersions: ['26.4'],
+        minecraftVersions: ['26.3'],
         loaders          : ['Neoforge'],
         client           : true,
         server           : true,
