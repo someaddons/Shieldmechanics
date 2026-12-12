@@ -59,7 +59,7 @@ public class Shieldmechanics
     private void modifyDefaultComponents(final ModifyDefaultComponentsEvent event)
     {
         event.modifyMatching((item, c) -> c.has(DataComponents.BLOCKS_ATTACKS) && (c.has(DataComponents.ENCHANTABLE) && c.get(DataComponents.ENCHANTABLE).value() < 14 || !c.has(
-            DataComponents.ENCHANTABLE)), builder -> builder.set(DataComponents.ENCHANTABLE, new Enchantable(14)));
+            DataComponents.ENCHANTABLE)), (builder, a, b) -> builder.set(DataComponents.ENCHANTABLE, new Enchantable(14)));
     }
 
     public static boolean isShield(final ItemStack stack)
