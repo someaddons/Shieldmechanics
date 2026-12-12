@@ -59,31 +59,31 @@ public class EventHandler
      * Block callback
      *
      * @param source
-     * @param amount
+     * @param blockedAmount
      * @param entity
      * @param event
      * @return
      */
-    public static float onBLock(final DamageSource source, final float amount, final LivingEntity entity)
+    public static float onBLock(final DamageSource source, final float blockedAmount, final LivingEntity entity)
     {
         if (entity == source.getEntity())
         {
-            return amount;
+            return blockedAmount;
         }
 
         final ItemStack usedItem = entity
             .getItemInHand(entity.getUsedItemHand());
-        if (amount > 0.0F && Shieldmechanics.isShield(usedItem))
+        if (blockedAmount > 0.0F && Shieldmechanics.isShield(usedItem))
         {
-            float damage = calculateBlockedDamage(amount, entity);
+            float damage = calculateBlockedDamage(blockedAmount, entity);
             if (damage < 3)
             {
                 usedItem.hurtAndBreak(1, entity, entity.getUsedItemHand().asEquipmentSlot());
             }
-            return damage;
+            return Math.max(0, blockedAmount - damage);
         }
 
-        return amount;
+        return blockedAmount;
     }
 
     /**
