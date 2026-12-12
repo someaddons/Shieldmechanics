@@ -14,6 +14,8 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import java.util.Optional;
+
 @Mixin(LivingEntity.class)
 public class LivingEntityHurtMixin
 {
@@ -26,16 +28,21 @@ public class LivingEntityHurtMixin
         didBlock = false;
     }
 
-    @WrapOperation(method = "applyItemBlocking", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/component/BlocksAttacks;resolveBlockedDamage(Lnet/minecraft/world/damagesource/DamageSource;FD)F"))
-    private float calculateBlockDamage(final BlocksAttacks instance, final DamageSource source, final float dealtDamage, final double angle, final Operation<Float> original)
+    @WrapOperation(method = "applyItemBlocking", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/component/BlocksAttacks;resolveBlockedDamage(Lnet/minecraft/world/damagesource/DamageSource;FD)Ljava/util/Optional;"))
+    private Optional<Float> calculateBlockDamage(
+        final BlocksAttacks instance,
+        final DamageSource source,
+        final float dealtDamage,
+        final double angle,
+        final Operation<Optional<Float>> original)
     {
-        final float blockedDamage = original.call(instance, source, dealtDamage, angle);
+        final Optional<Float> blockedDamage = original.call(instance, source, dealtDamage, angle);
 
-        if (blockedDamage > 0)
+        if (blockedDamage.isPresent())
         {
             didBlock = true;
             float percent = EventHandler.onBLock(source, dealtDamage, (LivingEntity) (Object) this) / dealtDamage;
-            return blockedDamage * percent;
+            return Optional.of(blockedDamage.get() * percent);
         }
         return blockedDamage;
     }
